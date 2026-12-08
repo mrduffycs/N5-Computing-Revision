@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Software Design and Development Workbook</title>
+<title>Software Design and Development Workbook · National 5 Computing Science</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -80,6 +80,9 @@ h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; margin
 .tbl { border-collapse: collapse; margin: 10px 0; font-size: 15.5px; }
 .tbl th, .tbl td { text-align: left; padding: 7px 14px 7px 0; border-bottom: 1px solid var(--line); }
 .tbl th { color: var(--muted); font-weight: 700; }
+.gantt th, .gantt td { text-align: center; padding: 6px 10px; min-width: 38px; }
+.gantt th:first-child, .gantt td:first-child { text-align: left; }
+.gantt td.gantt-on { background: var(--accent); border-bottom: 2px solid var(--surface, #fff); }
 .fig { margin: 22px 0; padding: 14px; border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; }
 .fig svg { width: 100%; min-width: 520px; height: auto; display: block; }
 
@@ -233,6 +236,7 @@ button:disabled { opacity: .55; cursor: progress; }
   <main id="main"></main>
 </div>
 <script>
+const COURSE = "National 5 Computing Science";
 // ---------- pure logic (tested in node) ----------
 function toTwos(n, bits) {
   if (n < 0) n = n + 2 ** bits;
@@ -1574,7 +1578,7 @@ function renderHome() {
   const all = CHAPTERS.map(progress);
   const done = all.reduce((a, p) => a + p.done, 0), total = all.reduce((a, p) => a + p.total, 0);
   const next = CHAPTERS.find((c) => { const p = progress(c); return p.done < p.total; }) || CHAPTERS[0];
-  $main().innerHTML = `<header class="hero"><p class="eyebrow">Higher Computing Science</p><h2>${BOOK.short} workbook</h2>
+  $main().innerHTML = `<header class="hero"><p class="eyebrow">${COURSE}</p><h2>${BOOK.short} workbook</h2>
     <p class="lede">Learn a little, try it straight away, get instant feedback. Every chapter starts with quick recall from earlier chapters and ends with exam practice and a confidence check.</p>
     <div class="hero-stats"><div><b>${done}</b><span>of ${total} tasks done</span></div><a class="primary big" href="#${next.id}">${done ? "Continue" : "Start"}: ${next.title}</a></div></header>
     <div class="cards">${CHAPTERS.map((c, i) => { const p = all[i]; const rag = S.rag[c.id] || []; const conf = rag.filter((x) => x === 2).length; return `<a class="card ${p.done === p.total ? "complete" : ""}" href="#${c.id}"><span class="num">${c.num}</span><span class="ct">${c.title}</span><span class="bar"><span style="width:${(100 * p.done) / p.total}%"></span></span><span class="small">${p.done}/${p.total} tasks${conf ? ` · ${conf}/${c.intentions.length} confident` : ""}</span></a>`; }).join("")}</div>

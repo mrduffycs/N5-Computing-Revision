@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Web Design and Development Workbook</title>
+<title>Web Design and Development Workbook · National 5 Computing Science</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -80,6 +80,9 @@ h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; margin
 .tbl { border-collapse: collapse; margin: 10px 0; font-size: 15.5px; }
 .tbl th, .tbl td { text-align: left; padding: 7px 14px 7px 0; border-bottom: 1px solid var(--line); }
 .tbl th { color: var(--muted); font-weight: 700; }
+.gantt th, .gantt td { text-align: center; padding: 6px 10px; min-width: 38px; }
+.gantt th:first-child, .gantt td:first-child { text-align: left; }
+.gantt td.gantt-on { background: var(--accent); border-bottom: 2px solid var(--surface, #fff); }
 .fig { margin: 22px 0; padding: 14px; border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; }
 .fig svg { width: 100%; min-width: 520px; height: auto; display: block; }
 
@@ -233,6 +236,7 @@ button:disabled { opacity: .55; cursor: progress; }
   <main id="main"></main>
 </div>
 <script>
+const COURSE = "National 5 Computing Science";
 // ---------- pure logic (tested in node) ----------
 function toTwos(n, bits) {
   if (n < 0) n = n + 2 ** bits;
@@ -382,7 +386,7 @@ const CHAPTERS = [
     { type: "choice", id: "3r1", q: "Recall: what is a low-fidelity prototype usually made with?", options: ["Paper sketches made from the wireframes", "The finished HTML", "A database"], correct: 0 },
   ],
   blocks: [
-    { type: "text", html: `<h3>File formats</h3><table class="tbl"><tr><th>Format</th><th>Type</th><th>Compression</th><th>Good for</th></tr><tr><td>WAV</td><td>Audio</td><td>Usually uncompressed: very high quality, large files</td><td>Editing and archiving sound</td></tr><tr><td>MP3</td><td>Audio</td><td>Lossy: much smaller files, small loss of quality</td><td>Music and speech on websites: quick to download and stream</td></tr><tr><td>JPEG</td><td>Image</td><td>Lossy; 24-bit colour (16.7 million colours)</td><td>Photographs</td></tr><tr><td>GIF</td><td>Image</td><td>Lossless; only 256 colours; can be animated and have transparency</td><td>Simple graphics, logos, animations</td></tr><tr><td>PNG</td><td>Image</td><td>Lossless; millions of colours; supports transparency</td><td>Logos and graphics needing high quality or a transparent background</td></tr></table><p><b>Lossy</b> compression permanently removes some data the user is unlikely to notice. <b>Lossless</b> compression makes the file smaller without losing any data.</p>` },
+    { type: "text", html: `<h3>File formats</h3><table class="tbl"><tr><th>Format</th><th>Type</th><th>Compression</th><th>Good for</th></tr><tr><td>WAV</td><td>Audio</td><td>Usually uncompressed: very high quality, large files</td><td>Editing and archiving sound</td></tr><tr><td>MP3</td><td>Audio</td><td>Lossy: much smaller files, small loss of quality</td><td>Music and speech on websites: quick to download and stream</td></tr><tr><td>JPEG</td><td>Image</td><td>Lossy; 24-bit colour (16.7 million colours)</td><td>Photographs</td></tr><tr><td>GIF</td><td>Image</td><td>Lossless; only 256 colours; can be animated and have transparency</td><td>Simple graphics, logos, animations</td></tr><tr><td>PNG</td><td>Image</td><td>Lossless; millions of colours; supports transparency</td><td>Logos and graphics needing high quality or a transparent background</td></tr></table><p><b>Lossy</b> compression permanently removes some data the user is unlikely to notice. <b>Lossless</b> compression makes the file smaller without losing any data.</p><p>Video on websites is usually MP4, as in the wireframe in chapter 2. The National 5 course names five formats to compare: the ones in this table.</p>` },
     TIP("The benefits of MP3 and WAV were poorly understood. MP3's benefit is a much <b>smaller file</b>, so it downloads and streams quickly; WAV's benefit is <b>higher quality</b>, because no data is removed."),
     { type: "match", id: "3a", q: "Choose the best format for each.", options: ["WAV", "MP3", "JPEG", "GIF", "PNG"], items: [["A photo of the seafront for the home page", 2], ["A spinning animated logo", 3], ["A chef's interview that visitors stream on their phones", 1], ["The original recording of the band, kept for editing", 0], ["A logo with a transparent background and smooth colours", 4]] },
     { type: "text", html: `<h3>File size and quality</h3><ul><li><b>Images</b>: a higher <b>resolution</b> (more pixels) and a greater <b>colour depth</b> (more bits per pixel) give better quality but a larger file.</li><li><b>Audio</b>: a higher <b>sampling rate</b> (samples per second) gives better quality but a larger file; so does a longer recording.</li><li><b>Compression</b> is needed because large files take longer to download, use more of the user's data, and take up more storage on the server.</li></ul>` },
@@ -1420,7 +1424,7 @@ function renderHome() {
   const all = CHAPTERS.map(progress);
   const done = all.reduce((a, p) => a + p.done, 0), total = all.reduce((a, p) => a + p.total, 0);
   const next = CHAPTERS.find((c) => { const p = progress(c); return p.done < p.total; }) || CHAPTERS[0];
-  $main().innerHTML = `<header class="hero"><p class="eyebrow">Higher Computing Science</p><h2>${BOOK.short} workbook</h2>
+  $main().innerHTML = `<header class="hero"><p class="eyebrow">${COURSE}</p><h2>${BOOK.short} workbook</h2>
     <p class="lede">Learn a little, try it straight away, get instant feedback. Every chapter starts with quick recall from earlier chapters and ends with exam practice and a confidence check.</p>
     <div class="hero-stats"><div><b>${done}</b><span>of ${total} tasks done</span></div><a class="primary big" href="#${next.id}">${done ? "Continue" : "Start"}: ${next.title}</a></div></header>
     <div class="cards">${CHAPTERS.map((c, i) => { const p = all[i]; const rag = S.rag[c.id] || []; const conf = rag.filter((x) => x === 2).length; return `<a class="card ${p.done === p.total ? "complete" : ""}" href="#${c.id}"><span class="num">${c.num}</span><span class="ct">${c.title}</span><span class="bar"><span style="width:${(100 * p.done) / p.total}%"></span></span><span class="small">${p.done}/${p.total} tasks${conf ? ` · ${conf}/${c.intentions.length} confident` : ""}</span></a>`; }).join("")}</div>
